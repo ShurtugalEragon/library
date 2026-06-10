@@ -5,8 +5,17 @@ function Book(title, author, pages) {
     return book;
 }
 
-function addBook(title, author, pages) {
+function addBook(event) {
+    event.preventDefault();
+
+    let title = event.target.title.value;
+    let author = event.target.author.value;
+    let pages = event.target.pages.value;
+
     library.push(Book(title, author, pages));
+
+    document.getElementById("library-table").remove();
+    displayBooks();
 }
 
 function displayBooks() {
@@ -15,6 +24,8 @@ function displayBooks() {
     }
 
     const table = document.createElement("table");
+    table.id="library-table";
+
     const thead = document.createElement("thead");
 
     const theadRow = document.createElement("tr");
